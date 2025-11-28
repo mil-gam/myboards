@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+  <div class="home-card" style="max-width:400px;">
+    <h2>회원가입</h2>
+    <form action="/auth/register" method="post">
+      <label class="form-label">닉네임</label>
+      <input type="text" name="name" class="form-input" required>
+      
+      <label class="form-label">비밀번호</label>
+      <input type="password" name="pw" class="form-input" required>
+      
+      <button type="submit" class="btn-submit" style="width:100%;">가입하기</button>
+    </form>
+  </div>
+<%- include('../partials/foot') %>

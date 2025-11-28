@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+  <div class="home-card" style="max-width:400px;">
+    <h2>로그인</h2>
+    <form action="/auth/login" method="post">
+      <label class="form-label">닉네임</label>
+      <input type="text" name="name" class="form-input" required>
+      
+      <label class="form-label">비밀번호</label>
+      <input type="password" name="pw" class="form-input" required>
+      
+      <button type="submit" class="btn-submit" style="width:100%;">로그인</button>
+    </form>
+    <p style="margin-top:20px;">
+        계정이 없으신가요? <a href="/auth/register">회원가입</a>
+    </p>
+  </div>
+<%- include('../partials/foot') %>

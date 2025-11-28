@@ -1,10 +1,186 @@
+/* =========================================
+   1. Global Variables & Reset
+   (색상과 공통 속성을 변수로 관리하여 유지보수성 향상)
+   ========================================= */
+:root {
+  --primary-color: #6c9eff;   /* 메인 파란색 */
+  --primary-hover: #4a7dff;   /* 호버 시 진한 파란색 */
+  --bg-light: #f0f7ff;        /* 연한 배경색 */
+  --text-dark: #333;          /* 기본 검정 글씨 */
+  --text-gray: #666;          /* 회색 글씨 */
+  --border-radius: 6px;       /* 모서리 둥글기 */
+  --container-width: 960px;   /* 메인 컨테이너 너비 */
+}
+
 * { box-sizing: border-box; }
-body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; margin: 0; }
-.container { max-width: 960px; margin: 0 auto; padding: 16px; }
-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; }
-nav a { margin-right: 12px; text-decoration: none; }
-h2 { margin-top: 24px; }
-label { display: block; margin: 12px 0; }
-input, textarea { width: 100%; padding: 8px; }
-button { padding: 8px 12px; cursor: pointer; }
-.error { color: #b00020; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; padding: 0; margin: 0; }
+
+/* =========================================
+   2. Layout (Header, Footer, Container)
+   ========================================= */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+header h1 a { color: var(--primary-color); font-weight: 800; }
+
+nav a {
+  margin-left: 15px;
+  font-weight: 600;
+  color: var(--text-gray);
+  transition: color 0.2s;
+}
+
+nav a:hover { color: var(--primary-color); }
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  color: #aaa;
+}
+
+/* =========================================
+   3. Components (Buttons, Inputs)
+   ========================================= */
+/* 공통 버튼 스타일 (글쓰기, 등록, 로그인 등) */
+.btn-write, .btn-submit, .btn-main {
+  display: inline-block;
+  background-color: #a3c6ff;
+  color: #000;
+  font-weight: bold;
+  padding: 10px 30px;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: center;
+}
+
+.btn-write:hover, .btn-submit:hover, .btn-main:hover {
+  background-color: #8bb5f5;
+}
+
+/* 공통 입력창 스타일 */
+.form-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  outline: none;
+  font-size: 14px;
+}
+
+.form-input:focus {
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 5px rgba(108, 158, 255, 0.3);
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin: 15px 0 8px;
+}
+
+textarea.form-input { min-height: 300px; resize: vertical; }
+
+/* =========================================
+   4. Board Table (게시판 목록)
+   ========================================= */
+.board-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid #ccc;
+  margin-top: 10px;
+}
+
+.board-table th {
+  background-color: #e7f1ff;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.board-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.board-table td.title { text-align: left; padding-left: 20px; }
+.board-table td.title a:hover { text-decoration: underline; }
+
+/* 페이지네이션 */
+.pagination { margin-top: 30px; text-align: center; }
+.pagination a { margin: 0 5px; color: var(--text-dark); }
+.pagination .active { font-weight: bold; color: red; }
+
+/* =========================================
+   5. Home & Cards (홈 화면, 로그인/가입 폼)
+   ========================================= */
+.home-card {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 40px;
+  background: #fff;
+  border: 2px solid #e1e1e1;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.home-title { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+.home-desc { color: var(--text-gray); margin-bottom: 30px; }
+
+/* 게시글 숫자 강조 박스 */
+.stat-box {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: var(--bg-light);
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border: 1px solid #d0e3ff;
+}
+
+.stat-number {
+  display: block;
+  font-size: 40px;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/* 홈 메인 버튼 특수 스타일 */
+.btn-main {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 50px;
+  font-size: 18px;
+}
+
+.btn-main:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(74, 125, 255, 0.3);
+}

@@ -8,10 +8,18 @@
 </head>
 <body>
   <header class="container">
-    <h1><a href="/">Express + EJS</a></h1>
+    <h1><a href="/">게시판</a></h1>
     <nav>
-      <a href="/notes">메모</a>
-      <a href="/notes/new">새 메모</a>
-    </nav>
+  <a href="/posts">게시판</a>
+  
+  <% if (user) { %>
+    <span style="margin-right:10px; font-weight:bold; color:#6c9eff;"><%= user.name %>님</span>
+    <a href="/posts/new">글쓰기</a>
+    <a href="/auth/logout">로그아웃</a>
+  <% } else { %>
+    <a href="/auth/login">로그인</a>
+    <a href="/auth/register">회원가입</a>
+  <% } %>
+</nav>
   </header>
   <main class="container">

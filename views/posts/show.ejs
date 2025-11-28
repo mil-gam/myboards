@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+  <article>
+    <h2><%= post.title %></h2>
+    <div style="color:gray; font-size:0.9em; margin-bottom:15px;">
+        작성: <%= post.created_at.toLocaleString() %> | 
+        수정: <%= post.updated_at.toLocaleString() %> | 
+        조회: <%= post.view_count %>
+    </div>
+    
+    <div style="min-height: 200px; border-top:1px solid #ddd; padding-top:15px;">
+        <p style="white-space: pre-wrap;"><%= post.content %></p>
+    </div>
+
+    <div style="margin-top:20px;">
+        <a href="/posts">목록으로</a> |
+        <a href="/posts/<%= post.id %>/edit">수정</a> |
+        <form action="/posts/<%= post.id %>/delete" method="post" style="display:inline;">
+            <button type="submit" onclick="return confirm('삭제하시겠습니까?')">삭제</button>
+        </form>
+    </div>
+  </article>
+<%- include('../partials/foot') %>
